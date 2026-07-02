@@ -84,6 +84,18 @@ const examples = [
   },
 ];
 
+const portfolioItems = [
+  {
+    name: "PayMap",
+    url: "https://paymap.app/",
+    type: "Finance Workspace",
+    headline: "ระบบช่วยจัดการการเงินสำหรับชีวิต ธุรกิจ และงานขาย",
+    summary:
+      "PayMap รวมข้อมูลการเงินไว้ใน workspace เดียว เพื่อช่วยติดตามรายจ่าย วางแผนงาน และดู performance ของงาน personal, business และ merchant ได้เป็นระบบ",
+    highlights: ["Personal / Business / Merchant", "Dashboard และ workspace", "ออกแบบให้เหมาะกับงานบน PC / Laptop"],
+  },
+];
+
 const processSteps = [
   ["คุยบรีฟ", "เก็บเป้าหมาย ผู้ใช้ ข้อมูลที่มี และข้อจำกัดของงาน"],
   ["สรุปขอบเขต", "เสนอแนวทาง ราคา ระยะเวลา และสิ่งที่จะส่งมอบ"],
@@ -530,6 +542,7 @@ export default function App() {
           <nav className="nav-links" aria-label="เมนูหลัก">
             <a href="#services">บริการ</a>
             <a href="#packages">โปรเริ่มต้น</a>
+            <a href="#portfolio">ผลงาน</a>
             <a href="#process">ขั้นตอน</a>
             <a href="#work">ตัวอย่างงาน</a>
             <a className="nav-cta" href="#brief">ส่งบรีฟงาน</a>
@@ -629,6 +642,54 @@ export default function App() {
                     ))}
                   </ul>
                   <a className="package-link" href="#brief">ขอประเมินโปรนี้</a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="portfolio" id="portfolio">
+          <div className="container">
+            <div className="section-head">
+              <h2>ผลงานที่ทำไว้แล้ว ใช้เป็นภาพอ้างอิงก่อนเริ่มคุยงานได้</h2>
+              <p>ตัวอย่าง product จริงช่วยให้คุยเรื่องขอบเขต ฟีเจอร์ และคุณภาพงานได้ชัดขึ้นตั้งแต่ต้น</p>
+            </div>
+
+            <div className="portfolio-grid">
+              {portfolioItems.map((item) => (
+                <article className="portfolio-card" key={item.name}>
+                  <div className="portfolio-visual" aria-hidden="true">
+                    <div className="paymap-mock">
+                      <div className="paymap-sidebar">
+                        <i />
+                        <i />
+                        <i />
+                      </div>
+                      <div className="paymap-main">
+                        <span />
+                        <strong />
+                        <div className="paymap-chart">
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="portfolio-body">
+                    <span className="tag">{item.type}</span>
+                    <h3>{item.name}</h3>
+                    <h4>{item.headline}</h4>
+                    <p>{item.summary}</p>
+                    <ul>
+                      {item.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                    <a className="portfolio-link" href={item.url} target="_blank" rel="noreferrer">
+                      ดูงานจริง
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>
